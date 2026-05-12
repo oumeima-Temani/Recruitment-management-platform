@@ -1,0 +1,49 @@
+<div class="content-body">
+  <div class="container-fluid">
+    <h6 class="fs-16 font-w600 mb-4">
+      Affectation de l'Expert Technique
+    </h6>
+
+    <table class="table table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>Candidat</th>
+          <th>Projet</th>
+          <th>Expert à affecter</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let cand of candidatures">
+          <!-- 1) Candidat -->
+          <td>{{ cand.nomComplet }}</td>
+
+          <!-- 2) Projet (poste souhaité) -->
+          <td>
+            <select class="form-select"
+                    [(ngModel)]="selectedProjet[cand.id]">
+              <option [ngValue]="null">-- Choisir projet --</option>
+              <option *ngFor="let p of projets" [ngValue]="p.id">
+                {{ p.titre }}
+              </option>
+            </select>
+          </td>
+
+
+          <!-- 3) Select Expert -->
+          <td>{{ getChefProjet(cand.id) }}</td>
+
+
+          <!-- 4) Action -->
+          <td>
+            <button class="btn btn-primary"
+                    (click)="affecter(cand.id)"
+                    [disabled]="!selectedProjet[cand.id]">
+              Affecter
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

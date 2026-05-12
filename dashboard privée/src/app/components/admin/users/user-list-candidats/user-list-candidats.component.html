@@ -1,0 +1,48 @@
+<div class="content-body">
+  <div class="container-fluid">
+    <div class="d-flex flex-wrap mb-4 align-items-center search-filter">
+      <div class="me-auto mb-2 pe-2">
+          <h3>Liste des Candidats</h3>      
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-xl-12">
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped">
+            <thead class="table-dark text-center">
+                  <tr>
+                    <th>Nom d'utilisateur</th>
+                    <th>Email</th>
+                    <th>Téléphone</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let user of users">
+                    <td>{{ user.username || 'VIDE' }}</td>
+                    <td>{{ user.email || 'VIDE' }}</td>
+                    <td>{{ user.phoneNumber || 'VIDE' }}</td>
+                    <td>
+                      <button class="btn btn-outline-primary btn-sm me-2" (click)="editUser(user)">
+                        <i class="bi bi-pencil-fill"></i>
+                      </button>
+                      <button class="btn btn-outline-danger btn-sm" (click)="deleteUser(user.id)" style="background-color: #eeeeee; color: rgb(185, 24, 24); border: none;">
+                        <span style="color: rgb(205, 19, 19);"></span>
+                        <i class="bi bi-trash-fill"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+

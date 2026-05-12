@@ -1,0 +1,54 @@
+[
+    {
+      "id": 1,
+      "image": "assets/images/company/icon-developer.png",
+      "companyName": "Tunisys",
+      "jobType": "Temps plein",
+      "jobTitle": "Développeur Java Spring Boot",
+      "loction": "Tunisie",
+      "city": "Tunis",
+      "applied": "12 candidats",
+      "vacancy": "2 postes disponibles",
+      "salary": "1800 € - 2200 €",
+      "desc": "Nous recherchons un développeur Java Spring Boot expérimenté pour notre plateforme de gestion des processus.",
+      "desc2": "Rejoignez l’équipe technique de Tunisys et participez à des projets innovants.",
+      "date": "10 Avril 2025",
+      "skill": ["Java", "Spring Boot", "PostgreSQL", "Docker", "GitLab"],
+      "badge": true
+    },
+    {
+      "id": 2,
+      "image": "assets/images/company/icon-developer.png",
+      "companyName": "Tunisys",
+      "jobType": "À distance",
+      "jobTitle": "Développeur Frontend Angular",
+      "loction": "Tunisie",
+      "city": "Sousse",
+      "applied": "18 candidats",
+      "vacancy": "3 postes disponibles",
+      "salary": "1500 € - 1800 €",
+      "desc": "Nous recrutons un développeur Angular pour améliorer notre interface web responsive.",
+      "desc2": "Vous participerez au développement du portail RH de Tunisys.",
+      "date": "8 Avril 2025",
+      "skill": ["Angular", "TypeScript", "REST API", "JWT", "Figma"],
+      "badge": false
+    },
+    {
+      "id": 3,
+      "image": "assets/images/company/icon-developer.png",
+      "companyName": "Tunisys",
+      "jobType": "Freelance",
+      "jobTitle": "Consultant Camunda BPMN",
+      "loction": "Tunisie",
+      "city": "Remote",
+      "applied": "9 candidats",
+      "vacancy": "1 poste",
+      "salary": "2500 € - 3000 €",
+      "desc": "Tunisys cherche un consultant Camunda pour modéliser et automatiser des workflows complexes.",
+      "desc2": "Mission freelance de 3 mois renouvelable.",
+      "date": "5 Avril 2025",
+      "skill": ["Camunda", "BPMN", "Spring Boot", "Microservices", "Kubernetes"],
+      "badge": true
+    }
+  ]
+  

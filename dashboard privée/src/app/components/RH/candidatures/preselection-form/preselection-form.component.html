@@ -1,0 +1,8 @@
+<div class="d-flex align-items-center gap-2">
+    <select [(ngModel)]="etatActuel" (change)="onEtatChange(etatActuel)" class="form-select">
+      <option value="EN_ATTENTE">En attente</option>
+      <option value="ACCEPTEE">Acceptée</option>
+      <option value="REFUSEE">Refusée</option>
+    </select>
+  </div>
+  

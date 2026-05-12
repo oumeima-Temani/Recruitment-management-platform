@@ -1,0 +1,23 @@
+version: '3.1'
+
+services:
+  ldap-server:
+    image: osixia/openldap:1.5.0
+    container_name: ldap-server
+    ports:
+      - "389:389"
+      - "636:636"
+    environment:
+      LDAP_ORGANISATION: "Tunisys"
+      LDAP_DOMAIN: "tunisys.local"
+      LDAP_ADMIN_PASSWORD: admin
+
+  phpldapadmin:
+    image: osixia/phpldapadmin:0.9.0
+    container_name: phpldapadmin
+    ports:
+      - "8443:443"  # remplace 6443 pour éviter le conflit
+    environment:
+      PHPLDAPADMIN_LDAP_HOSTS: ldap-server
+    depends_on:
+      - ldap-server

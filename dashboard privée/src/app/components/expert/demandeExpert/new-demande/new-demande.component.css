@@ -1,0 +1,13 @@
+.custom-light {
+  background-color: #ab0b0b; /* violet */
+  color: white;
+  border: none;
+}
+
+.custom-light:hover {
+  background-color: #b21919;
+}
+
+.custom-light {
+  border: 1px solid #363333; /* violet */
+}

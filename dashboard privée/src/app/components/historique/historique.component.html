@@ -1,0 +1,80 @@
+<div class="content-body">
+  <div class="container-fluid">
+      <button class="btn btn-sm px-3 py-1" style="background-color: #cc1111; color: white" (click)="exportHistoriquePDF()">
+        📄 Exporter en PDF
+      </button>
+
+    <div #historyContent>
+    <!-- En-tête -->
+    <div class="d-flex flex-wrap mb-4 align-items-center search-filter">
+      <div class="me-auto mb-2 pe-2">
+
+        <h6 class="text-black fs-16 font-w600 mb-1">Historique de la candidature de :</h6>
+        <p class="mb-0">
+          <br>
+          <strong>{{ candidature?.nomComplet }}</strong>
+          <br>
+          {{ candidature?.email }}
+          <br>
+          <small class="text-muted">
+            Déposée le : {{ submissionDate | date:'short' }}
+          </small>
+        </p>
+      </div>
+    </div>
+
+    <!-- Tableau des logs -->
+    <table class="table table-striped" *ngIf="logs.length; else noLogs">
+      <thead class="table-dark" >
+        <tr>
+          <th>Date</th>
+          <th>Action</th>
+          <th>Par </th>
+          <th>Détails</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let log of logs">
+          <td>{{ log.timestamp | date:'short' }}</td>
+          <td>{{ log.action }}</td>
+          <td>{{ log.username }}</td>
+          <td>{{ log.details }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #noLogs>
+      <p class="text-muted">Aucun log trouvé pour cette candidature.</p>
+    </ng-template>
+  </div>
+
+  </div>
+</div>
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

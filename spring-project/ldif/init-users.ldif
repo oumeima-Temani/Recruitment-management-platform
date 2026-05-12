@@ -1,0 +1,11 @@
+dn: ou=people,dc=tunisys,dc=local
+objectClass: organizationalUnit
+ou: people
+
+dn: uid=oumeima,ou=people,dc=tunisys,dc=local
+objectClass: inetOrgPerson
+uid: oumeima
+sn: Temani
+cn: Oumeima Temani
+userPassword: {SSHA}wFrneqG3llgyJWxyVajRf/Z3VnSEG5F5
+#{SSHA}wFrneqG3llgyJWxyVajRf/Z3VnSEG5F5 = admin

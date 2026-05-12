@@ -1,0 +1,158 @@
+<div class="content-body">
+    <div class="container-fluid">
+      <div class="d-flex flex-wrap mb-4 align-items-center search-filter">
+        <div class="me-auto mb-2 pe-2">
+          <h6 class="text-black fs-16 font-w600 mb-1">Liste des Candidatures</h6>
+          <span class="fs-14">Présélection des candidatures</span>
+        </div>
+      </div>
+  
+      <div class="row">
+        <div class="col-xl-12">
+          <div class="table-responsive">
+
+            <div class="row mb-3 justify-content-between align-items-center">
+              <!-- Filtrer par poste -->
+              <div class="col-md-4 mb-2">
+                <input 
+                  [(ngModel)]="filterPoste"
+                  (input)="applyFilter()"
+                  type="text"
+                  class="form-control"
+                  placeholder="🔍 Filtrer par poste souhaité"
+                />
+              </div>
+            
+              <!-- Filtrer par score et bouton de tri -->
+              <div class="col-md-4 mb-2 d-flex align-items-center gap-2">
+                <input
+                  [(ngModel)]="scoreMin"
+                  (input)="applyFilter()"
+                  type="number"
+                  min="0"
+                  max="10"
+                  class="form-control"
+                  placeholder="Score IA minimum"
+                />
+            
+                <button 
+                (click)="toggleScoreSort()" 
+                class="btn btn-outline-dark btn-wide d-flex align-items-center justify-content-center">
+                <i [ngClass]="sortAsc ? 'bi bi-sort-numeric-up' : 'bi bi-sort-numeric-down'" class="me-2"></i>
+                Tri {{ sortAsc ? 'croissant' : 'décroissant' }}
+              </button>
+              
+              </div>
+            </div>
+            
+            <table class="table dataTable display mb-4 dataTablesCard table-responsive-xl card-table">
+                <thead class="table-dark text-center">
+                <tr>
+                    <th class="text-center">Nom</th>
+                    <th class="text-center">Email</th>
+                    <th class="text-center">Poste</th>
+                    <th class="text-center">Détails</th>
+                    <th class="text-center">Score IA</th>
+                    <th class="text-center">État</th>
+                    <th class="text-center">Supprimer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let c of paginatedCandidatures" class="text-center">
+                  <td>{{ c.nomComplet }}</td>
+                  <td>{{ c.email }}</td>
+                  <td>{{ c.posteSouhaite }}</td>
+                  <td>
+                    <a
+                      [routerLink]="['/rh/candidatures/details', c.id]"
+                      class="btn btn-outline-danger btn-sm"
+                      style="background-color: #eeeeee ; border-color: #c51313; color: #e86a6a;"
+                    >
+                      Voir + 
+                    </a>
+                  </td>
+                  <td>
+                    {{ (c.score ) | number:'1.1-1' }} %
+                  </td>
+                  <td>
+                    <app-preselection-form
+                      [candidatureId]="c.id"
+                      [etatActuel]="c.etat || 'EN_ATTENTE'"
+                      (preselectionDone)="fetchCandidatures()">
+                    </app-preselection-form>
+                  </td>
+                
+
+                  <td>
+                    <button 
+                      type="button" 
+                      (click)="deleteCandidature(c.id)" 
+                      class="btn btn-sm" 
+                      style="background-color: #d9d9d9; color: rgb(199, 39, 39); border: none;">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </td>   
+                </tr>
+                
+              </tbody>
+            </table>
+           
+            <nav class="d-flex justify-content-center mt-3">
+                <ul class="pagination">
+                  <li class="page-item" [class.disabled]="currentPage === 1">
+                    <button class="page-link" (click)="currentPage = currentPage - 1" [disabled]="currentPage === 1">
+                      Précédent
+                    </button>
+                  </li>
+              
+                  <li
+                    class="page-item"
+                    *ngFor="let page of [].constructor(totalPages); let i = index"
+                    [class.active]="currentPage === i + 1"
+                  >
+                    <button class="page-link" (click)="currentPage = i + 1">
+                      {{ i + 1 }}
+                    </button>
+                  </li>
+              
+                  <li class="page-item" [class.disabled]="currentPage === totalPages">
+                    <button class="page-link" (click)="currentPage = currentPage + 1" [disabled]="currentPage === totalPages">
+                      Suivant
+                    </button>
+                  </li>
+                </ul>
+              </nav>
+
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

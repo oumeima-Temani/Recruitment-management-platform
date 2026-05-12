@@ -1,0 +1,86 @@
+<app-navbar [navLight] = 'true' [navClass] = "'justify-end nav-light'" [bgLight] = 'false' [navFull] = 'false' />
+
+
+    <section class="relative table w-full py-36 bg-[url('../../assets/images/hero/bg.jpg')] bg-top bg-no-repeat bg-cover">
+        <div class="absolute inset-0 bg-red-900/90"></div>
+        <div class="container">
+            <div class="grid grid-cols-1 text-center mt-10">
+                <h3 class="md:text-3xl text-2xl md:leading-snug tracking-wide leading-snug font-medium text-white">Proposition d'embauche</h3>
+
+            </div><!--end grid-->
+        </div><!--end container-->
+        
+        <div class="absolute text-center z-10 bottom-5 start-0 end-0 mx-3">
+            <ul class="breadcrumb tracking-[0.5px] breadcrumb-light mb-0 inline-block">
+              <li class="inline breadcrumb-item text-[15px] font-semibold duration-500 ease-in-out text-white/50 hover:text-white"><a routerLink="/">Tunisys</a></li>
+                <li class="inline breadcrumb-item text-[15px] font-semibold duration-500 ease-in-out text-white" aria-current="page">Proposition d'embauche</li>
+            </ul>
+        </div>
+        </section><!--end section-->
+        <div class="relative">
+            <div class="shape absolute start-0 end-0 sm:-bottom-px -bottom-[2px] overflow-hidden z-1 text-white dark:text-slate-900">
+                <svg class="w-full h-auto" viewBox="0 0 2880 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 48H1437.5H2880V0H2160C1442.5 52 720 0 720 0H0V48Z" fill="currentColor"></path>
+                </svg>
+            </div>
+        </div>
+<br>
+<br>
+<section class="py-5">
+  <div class="container">
+
+   <ng-container *ngIf="proposition; else noProp">
+    <div class="card p-4 mb-4">
+      <h5>🎉 Félicitations {{ proposition.candidature.nomComplet }} !</h5>
+      <p>Poste proposé : <strong>{{ proposition.candidature.posteSouhaite }}</strong></p>
+      <p>Détails de l'offre :</p>
+      <ul class="list-unstyled">
+        <li><strong>Salaire :</strong> {{ proposition.offre.salaire }} dt/an</li>
+        <li><strong>Date de début :</strong> {{ proposition.offre.datePub }}</li>
+        <li><strong>date d'Expiration </strong> {{ proposition.offre.dateExpiration }}</li>
+        <li><strong>Description :</strong> {{ proposition.offre.descriptionCourte }}</li>
+      </ul>
+      <button (click)="repondre(true)" class="btn btn-success">Accepter</button>
+      <button (click)="repondre(false)" class="btn btn-danger">Refuser</button>
+    </div>
+  </ng-container>
+
+
+    <ng-template #noProp>
+      <div class="card border-warning mb-4 shadow-sm">
+        <div class="card-body text-center">
+          <h5 class="card-title text-warning">
+            <i class="fas fa-info-circle me-2"></i> Aucune proposition pour le moment
+          </h5>
+          <br>
+          <p class="card-text">
+            Nous vous remercions pour votre intérêt.<br>
+            Si votre candidature est retenue, une proposition vous sera envoyée très bientôt.
+          </p>
+        </div>
+      </div>
+    </ng-template>
+
+    <div *ngIf="message" class="alert alert-info text-center">
+      {{ message }}
+    </div>
+
+  </div>
+</section>
+<br>
+<br>
+<br>
+<br>
+<app-footer/>
+
+<div class="fixed z-999 flex items-center justify-center bg-gray-900 bg-opacity-50 dark:bg-opacity-80 w-full h-full top-0 start-0" *ngIf="isOpen">
+    <div class="modal-content relative">
+      <span class="text-white absolute -top-6 -end-6 cursor-pointer" (click)="togggleModal($event)"><i class="mdi mdi-close inline-flex items-center justify-center text-2xl"></i></span>
+      <iframe
+        src="https://www.youtube.com/embed/S_CGed6E610"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+</div>

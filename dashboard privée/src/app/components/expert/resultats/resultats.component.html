@@ -1,0 +1,51 @@
+<div class="content-body">
+  <div class="container-fluid">
+    <div class="mb-4">
+      <h3 class="section-title border-bottom pb-2 border-2 border-bordeaux">Résultats des tests</h3>
+    </div>
+    
+
+    <div class="table-responsive">
+      <table class="table table-hover table-bordered align-middle text-center">
+        <thead class="bg-bordeaux text-white">
+          <tr>
+            <th>Nom du candidat</th>
+            <th>Email</th>
+            <th>Test</th>
+            <th>Date</th>
+            <th>Score</th>
+            <th>Statut</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of resultats">
+            <td>{{ r.candidature.nomComplet }}</td>
+            <td>{{ r.candidature.email }}</td>
+            <td>{{ r.test.titre }}</td>
+            <td>{{ r.dateTest | date:'short' }}</td>
+            <td><input type="number" [(ngModel)]="r.score" class="form-control" /></td>
+            <td>
+              <span class="badge" [ngClass]="{
+                'bg-success': r.statut === 'REUSSI',
+                'bg-danger': r.statut === 'ECHOUE'
+              }">{{ r.statut }}</span>
+            </td>
+            <td>
+              <button class="btn-enregistrer" (click)="saveResult(r)">Enregistrer</button>
+
+              <button class="btn btn-danger btn-sm" (click)="supprimerResultat(r)"
+              style="background-color: #eeeeee; color: rgb(185, 24, 24); border: none;">
+              <span style="color: rgb(205, 19, 19);"></span>
+              <i class="bi bi-trash-fill"></i></button>
+
+
+            </td>
+          </tr>
+          
+        </tbody>
+        
+      </table>
+    </div>
+  </div>
+</div>

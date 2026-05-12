@@ -1,0 +1,59 @@
+<div class="content-body">
+    <div class="container-fluid">
+      <div class="d-flex flex-wrap mb-4 align-items-center search-filter">
+        <div class="me-auto mb-2 pe-2">
+            <h3>Liste de mes demandes</h3>
+        </div>
+      </div>
+        
+    <table mat-table [dataSource]="demandes" class="mat-elevation-z8">
+      <!-- Projet -->
+      <ng-container matColumnDef="projet">
+        <th mat-header-cell *matHeaderCellDef>Projet</th>
+        <td mat-cell        *matCellDef="let d">{{ d.projet.titre }}</td>
+      </ng-container>
+
+      <!-- Domaine -->
+      <ng-container matColumnDef="domaine">
+        <th mat-header-cell *matHeaderCellDef>Domaine</th>
+        <td mat-cell        *matCellDef="let d">{{ d.domaine }}</td>
+      </ng-container>
+
+      <!-- Compétences -->
+      <ng-container matColumnDef="competences">
+        <th mat-header-cell *matHeaderCellDef>Compétences</th>
+        <td mat-cell        *matCellDef="let d">{{ d.competences.join(', ') }}</td>
+      </ng-container>
+
+      <!-- Date -->
+      <ng-container matColumnDef="dateDemande">
+        <th mat-header-cell *matHeaderCellDef>Date</th>
+        <td mat-cell        *matCellDef="let d">{{ d.dateDemande | date:'short' }}</td>
+      </ng-container>
+
+      <!-- Statut -->
+      <ng-container matColumnDef="statut">
+        <th mat-header-cell *matHeaderCellDef>Statut</th>
+        <td mat-cell *matCellDef="let d">
+       <select [value]="d.statut" (change)="onStatutChangeEvent(d.id!, $event)">
+        <option value="OPEN">OPEN</option>
+        <option value="CLOSED">CLOSED</option>
+      </select>
+
+        </td>
+      </ng-container>
+
+      <!-- Lignes du tableau -->
+      <tr mat-header-row *matHeaderRowDef="cols"></tr>
+      <tr mat-row        *matRowDef="let row; columns: cols;"></tr>
+    </table>
+
+
+
+    </div>
+  </div>
+  
+
+
+
+

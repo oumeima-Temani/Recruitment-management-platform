@@ -1,0 +1,45 @@
+<div class="content-body">
+  <div class="container-fluid">
+    <h3>Détails du processus</h3>
+
+    <div *ngIf="processInstance">
+      <p><strong>ID :</strong> {{ processInstance.id }}</p>
+      <p><strong>Début :</strong> {{ processInstance.startTime | date:'short' }}</p>
+      <p><strong>Fin :</strong> {{ processInstance.endTime ? (processInstance.endTime | date:'short') : '-' }}</p>
+      <p><strong>État :</strong>
+        <span [ngClass]="{ 'text-success': processInstance.endTime, 'text-warning': !processInstance.endTime }">
+          {{ processInstance.endTime ? 'Terminé' : 'En cours' }}
+        </span>
+      </p>
+
+      
+      <div class="row">
+        <!-- diagramme -->
+        <div class="col-md-8">
+          <div id="bpmnCanvas" *ngIf="hasDiagram; else noDiagram" class="diagram-container"></div>
+      
+          <ng-template #noDiagram>
+            <div class="no-diagram-message">
+              Aucun diagramme BPMN disponible pour ce processus.
+            </div>
+          </ng-template>
+        </div>
+      
+        <!-- chart -->
+        <div class="col-md-4 d-flex justify-content-center align-items-center">
+          <div class="chart-container">
+            <canvas id="etatChart"></canvas>
+          </div>
+        </div>
+      </div>
+      
+
+    </div>
+
+    <div *ngIf="!processInstance">
+      <p>Chargement des détails...</p>
+    </div>
+
+    <a class="btn btn-secondary mt-3" [routerLink]="['/rh/workflow-monitoring']">Retour</a>
+  </div>
+</div>

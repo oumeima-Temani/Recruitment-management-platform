@@ -1,0 +1,53 @@
+<div class="content-body">
+  <div class="container mt-5">
+    <h3 class="mb-4">Passer une demande</h3>
+
+    <form [formGroup]="demandeForm" (ngSubmit)="onSubmit()">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label>Projet :</label>
+          <select class="form-select" formControlName="projet">
+            <option *ngFor="let projet of projets" [ngValue]="projet">{{ projet.titre }}</option>
+          </select>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Domaine :</label>
+          <input class="form-control" formControlName="domaine" placeholder="ex: DevOps" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label>Nombre de places :</label>
+          <input class="form-control" type="number" formControlName="nombrePlaces" min="1" />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label>Compétences :</label>
+        <div *ngFor="let comp of competences.controls; let i = index" class="d-flex gap-2 mb-2">
+          <input [formControl]="comp" class="form-control" placeholder="ex: Docker" />
+          <button class="btn btn-warning btn-sm me-2" (click)="removeCompetence(i)" style="background-color: #eeeeee; color: rgb(185, 24, 24); border: none;"><span style="color: rgb(205, 19, 19);"></span><i class="bi bi-trash-fill"></i></button>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-sm" (click)="addCompetence()">
+          + Ajouter compétence
+        </button>
+      </div>
+
+      <div class="text-end mt-4">
+        <button class="btn custom-light"  type="submit" [disabled]="demandeForm.invalid">
+          Soumettre la demande
+        </button>
+      </div>
+
+      <div class="mt-3">
+        <button class="btn btn-link" routerLink="/expert/mes-demandes">
+          Voir mes demandes
+        </button>
+      </div>
+    </form>
+  </div>
+
+</div>

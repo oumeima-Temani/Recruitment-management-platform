@@ -1,0 +1,69 @@
+<div class="content-body">
+    <div class="container-fluid">
+      <div class="d-flex flex-wrap mb-4 align-items-center search-filter">
+        <div class="me-auto mb-2 pe-2">
+            <h3>Demandes de l'expert</h3>
+        </div>
+      </div>
+    <table  mat-table [dataSource]="demandes" class="mat-elevation-z8">
+
+      <!-- Projet -->
+      <ng-container matColumnDef="projet">
+        <th mat-header-cell *matHeaderCellDef>Projet</th>
+       <td mat-cell *matCellDef="let d">{{ d.projetTitre }}</td>
+
+      </ng-container>
+
+      <!-- Expert -->
+      <ng-container matColumnDef="expertUsername">
+        <th mat-header-cell *matHeaderCellDef>Expert</th> 
+        <td mat-cell *matCellDef="let d">{{ d.expertUsername }}</td> 
+      </ng-container>
+
+
+      <!-- Domaine -->
+      <ng-container matColumnDef="domaine">
+        <th mat-header-cell *matHeaderCellDef>Domaine</th>
+        <td mat-cell        *matCellDef="let d">{{ d.domaine }}</td>
+      </ng-container>
+
+      <!-- Compétences -->
+      <ng-container matColumnDef="competences">
+        <th mat-header-cell *matHeaderCellDef>Compétences</th>
+        <td mat-cell        *matCellDef="let d">{{ d.competences.join(', ') }}</td>
+      </ng-container>
+
+      <!-- Date de demande -->
+      <ng-container matColumnDef="dateDemande">
+        <th mat-header-cell *matHeaderCellDef>Date</th>
+        <td mat-cell        *matCellDef="let d">{{ d.dateDemande | date:'short' }}</td>
+      </ng-container>
+
+      <!-- Statut -->
+      <ng-container matColumnDef="statut">
+        <th mat-header-cell *matHeaderCellDef>Statut</th>
+        <td mat-cell        *matCellDef="let d">{{ d.statut }}</td>
+      </ng-container>
+
+      <!-- Actions (vous l'aviez déjà) -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell        *matCellDef="let d">
+          <button mat-button (click)="updateStatut(d.id!, StatutDemande.CLOSED)">
+            Clôturer
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="cols" class="table-dark-header"></tr>
+      <tr mat-row        *matRowDef="let row; columns: cols;"></tr>
+    </table>
+
+
+    </div>
+  </div>
+  
+
+
+
+

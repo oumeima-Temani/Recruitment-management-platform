@@ -1,0 +1,19 @@
+table {
+  width: 100%;
+}
+
+.mat-header-cell, .mat-cell {
+  padding: 12px;
+  font-size: 14px;
+}
+
+.mat-header-cell {
+  font-weight: bold;
+  background-color: #f3f3f3;
+}
+
+select {
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
