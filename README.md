@@ -103,7 +103,7 @@ Username: admin
 Password: admin
 ```
 
-## Project Demo
-[Watch Full Demo](https://drive.google.com/file/d/121fKdKVdPYH3-1C2MujhPs1Qnj7vZuzn/view?usp=drive_link)
+
+[Project Demo](https://drive.google.com/file/d/121fKdKVdPYH3-1C2MujhPs1Qnj7vZuzn/view?usp=drive_link)
 ---
 
