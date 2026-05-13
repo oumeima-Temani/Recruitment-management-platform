@@ -3,6 +3,8 @@ This project is an enterprise recruitment management platform designed to digita
 
 It includes a public interface for job applicants, a private administrative dashboard, and a fully automated recruitment workflow orchestrated using Camunda BPM.
 
+[Watch Project Demo] (https://drive.google.com/file/d/121fKdKVdPYH3-1C2MujhPs1Qnj7vZuzn/view?usp=drive_link)
+
 ---
 
 ## System Architecture
@@ -103,7 +105,4 @@ Username: admin
 Password: admin
 ```
 
-
-[Project Demo](https://drive.google.com/file/d/121fKdKVdPYH3-1C2MujhPs1Qnj7vZuzn/view?usp=drive_link)
----
 
